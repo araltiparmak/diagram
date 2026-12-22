@@ -4,7 +4,7 @@ An agent skill that draws what a change changes, and what happens when it fails.
 
 ![With private_bucket = true, visitors reach CloudFront over HTTPS and CloudFront reads the site bucket with signed requests, which is new. The S3 website endpoint is removed, and with it the plain HTTP reads from CloudFront and from anyone who went there directly.](images/private-bucket.png)
 
-Green is new, red is removed. The change is [a real pull request](https://github.com/araltiparmak/terraform-modules/pull/5), [the source](images/private-bucket.d2) is 14 lines of text, and every arrow stands on a line of code:
+The change is [a real pull request](https://github.com/araltiparmak/terraform-modules/pull/5), [the source](images/private-bucket.d2) is 14 lines of text, and every arrow stands on a line of code:
 
 - **HTTPS:** CloudFront [redirects HTTP to HTTPS](https://github.com/araltiparmak/terraform-modules/blob/9343642c3a908494afa6e2e8e302938ba464eae6/static-site/cloudfront.tf#L41).
 - **signed GET (OAC):** CloudFront [signs every request](https://github.com/araltiparmak/terraform-modules/blob/9343642c3a908494afa6e2e8e302938ba464eae6/static-site/cloudfront.tf#L5-L12), and the bucket policy [accepts only this distribution](https://github.com/araltiparmak/terraform-modules/blob/9343642c3a908494afa6e2e8e302938ba464eae6/static-site/iam.tf#L18-L37).
