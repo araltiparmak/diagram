@@ -19,7 +19,6 @@ The reader has the diff open and asks "what changed, and can it hurt us?" One pi
 
 - The claim is the PR title, so the body starts below `#`.
 - `gh pr create|edit --body-file <body.md> --attach <name>.svg` uploads the picture and rewrites its reference (gh 2.99 or newer). Commit the `.d2` source.
-- Use a `mermaid` block (`mermaid.md`) only when an image is not possible, or when reviewers should comment on the source.
 
 ## Design document
 

@@ -1,0 +1,18 @@
+# static-site/ in commit 9343642 with private_bucket = true. Green is new, red is removed.
+...@style
+direction: right
+
+claim: "With private_bucket = true, the public\nreaches the files only through CloudFront" { class: title }
+key: "Green arrow = new, red dashed = removed, blue arrow = unchanged" { shape: text; near: bottom-center; style.font-size: 22 }
+
+visitor: Visitor { class: outside }
+anyone: Anyone, directly { class: outside }
+cdn: CloudFront { class: icon; icon: ICONS/aws/cloudfront.svg; label.near: outside-top-center }
+web: S3 website endpoint { class: [box; gone] }
+bucket: Site bucket { class: icon; icon: ICONS/aws/s3.svg; label.near: outside-right-center }
+
+visitor -> cdn: HTTPS { class: call }
+cdn -> bucket: "signed GET (OAC)" { class: [call; added] }
+cdn -> web: "HTTP GET" { class: cut }
+web -> bucket: "public read" { class: cut }
+anyone -> web: "HTTP GET" { class: cut }

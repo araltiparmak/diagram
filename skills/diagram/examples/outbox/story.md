@@ -1,4 +1,4 @@
-<!-- Example of a story. The SVGs are not in git: render outbox.d2 and outage.d2 into this file's folder first. -->
+<!-- Example of a story with two pictures, drawn from outbox.d2 and outage.d2. The system in it is made up. -->
 # An order can no longer be saved without its event
 
 Today Orders saves the order, then publishes the event. If it crashes between the two, Billing never sends an invoice.

@@ -1,7 +1,7 @@
 // Look for drawing mistakes. render.sh puts this script on a page after the SVG, which is drawn at the size a reader
 // sees, and prints the report: `OK`, or one line per problem.
 //   BLANK    nothing was drawn
-//   WIDE     wider than 3:1, or 4:1 for a gantt
+//   WIDE     wider than 3:1
 //   SMALL    a label under 10 px
 //   CLIPPED  a label cut off, or outside the picture
 //   OVERLAP  two labels on top of each other, or touching on one line
@@ -11,7 +11,7 @@ const svg = document.querySelector('body > svg'), box = svg.getBoundingClientRec
 const scale = box.width / svg.viewBox.baseVal.width;
 const out = [], name = text => '"' + text.trim().replace(/\s+/g, ' ').slice(0, 40) + '"';
 
-// Labels are SVG <text>, or HTML inside <foreignObject> (Mermaid flowchart).
+// Labels are SVG <text>, or HTML inside <foreignObject> (a Markdown label).
 const labels = [];
 for (const el of svg.querySelectorAll('text, foreignObject')) {
   if (!el.textContent.trim() || el.parentNode.closest('foreignObject')) continue;
@@ -28,8 +28,8 @@ for (const el of svg.querySelectorAll('text, foreignObject')) {
 
 if (!labels.length) out.push('BLANK no labels were drawn');
 
-const ratio = box.width / box.height, widest = svg.getAttribute('aria-roledescription') === 'gantt' ? 4 : 3;
-if (ratio > widest) out.push(`WIDE ${ratio.toFixed(1)}:1, more than ${widest}:1: stack the parts or shorten the labels`);
+const ratio = box.width / box.height;
+if (ratio > 3) out.push(`WIDE ${ratio.toFixed(1)}:1, more than 3:1: stack the parts or shorten the labels`);
 
 // Step numbers (one or two characters) may be small.
 const small = labels.filter(l => l.size < 10 && l.text.trim().length > 2).sort((a, b) => a.size - b.size);
@@ -48,8 +48,7 @@ labels.forEach(({ text, r: a }, i) => {
   }
 });
 
-// Mermaid's background bands (class rect: `box` and `rect` in a sequence) do not count: messages cross them.
-for (const s of svg.querySelectorAll('rect:not(.rect)')) {
+for (const s of svg.querySelectorAll('rect')) {
   const css = getComputedStyle(s), b = s.getBoundingClientRect();
   if (css.stroke === 'none' || !Number.parseFloat(css.strokeWidth) || b.width < 20 || b.height < 20) continue;
   for (const { text, r } of labels) {

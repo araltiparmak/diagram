@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Draws pictures that explain software architecture to senior engineers, for technical documentation (README, architecture page, runbook), a pull request, a design document, a chat or a page that another skill builds. SVG and PNG, hand-drawn by default (whiteboard, Excalidraw style) or clean. Use when the user asks for a diagram, an architecture, flow, sequence, state or data model picture, a gantt chart, a mind map, or to explain a system, a change or a design choice visually. Not for presentation slides or charts of results.
+description: Draws what a change changes, what happens when a part fails, and how the parts fit, for senior engineers, in technical documentation (README, architecture page, runbook), a pull request, a design document, a chat or a page that another skill builds. SVG and PNG, hand-drawn by default (whiteboard, Excalidraw style) or clean. Use when the user asks for a diagram, an architecture, flow, sequence, state or data model picture, or to explain a system, a change or a design choice visually. Not for presentation slides, charts of results, gantt charts or mind maps.
 ---
 
 # Diagram
@@ -21,15 +21,13 @@ Your readers are senior engineers. They know what a queue is. They want to know 
 | How do the parts fit? Which steps, which states? | the parts, steps or states, in groups | `aws-icons.d2` |
 | Which service hears about what? | the route through topics and queues | `message-chain.d2` |
 | Which data? | tables | `order-data.d2` |
-| When? | gantt | `roadmap.mmd` |
-| Which ideas belong together? | Mermaid `mindmap` | |
 
-Read `d2.md` before a `.d2`, and `mermaid.md` before a `.mmd`. For a pull request, a design document, a README or other lasting document, or two pictures or more, read `delivery.md` first.
+Read `d2.md` before you write a source. For a pull request, a design document, a README or other lasting document, or two pictures or more, read `delivery.md` first.
 
 ## 2. Draw
 
 1. Write the source to `diagrams-out/` in the project, or to the scratchpad for a throwaway. A reader gets the picture in ten seconds: at most about 8 parts, labels of one to three words, and the names the code uses. Every arrow says what travels. What it guarantees goes in the text.
-2. Run `scripts/render.sh <source> [out-dir]`. It prints the files, the size, and `OK` or one line per problem (`WIDE`, `SMALL`, `STRUCK`). Fix every problem before you open an image. It needs `d2` (ask before `brew install d2`), and Chrome, Edge or Chromium (`CHROME=/path` overrides); Mermaid runs through `npx`.
+2. Run `scripts/render.sh <source> [out-dir]`. It prints the files, the size, and `OK` or one line per problem (`WIDE`, `SMALL`, `STRUCK`). Fix every problem before you open an image. It needs `d2` (ask before `brew install d2`), and Chrome, Edge or Chromium (`CHROME=/path` overrides).
 3. Read `<name>.preview.png`, the picture as a page shows it. Open the full PNG only when the preview cannot settle a question.
 
 ## 3. Try to reject it
