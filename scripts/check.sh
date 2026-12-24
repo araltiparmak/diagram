@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Lint the scripts and draw every example of the skill. Fails when one does not draw, or when check.mjs finds a
-# mistake in it. images/private-bucket.d2 stays out: D2 0.11 and newer draw it wider than 3:1. CI runs this. Needs d2, a browser and, for the AWS icons, network once.
+# mistake in it. images/private-bucket.d2 stays out: D2 0.11 and newer draw it wider than 3:1.
+# CI runs this. Needs d2, a browser and, for the AWS icons, network once.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
